@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.1 (2026-11-26)
 
 - Page titles in llms.txt, llms-full.txt and the `.md` frontmatter use the SEO title (`seo_title`, EXT:seo) if set, else the page title.
 
