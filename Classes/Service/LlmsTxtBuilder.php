@@ -106,7 +106,7 @@ final class LlmsTxtBuilder
         $pageUri = $this->pageUri($site, $language, (int)($page['l10n_parent'] ?: $page['uid']));
         $lastChanged = max((int)($page['SYS_LASTCHANGED'] ?? 0), (int)($page['tstamp'] ?? 0));
         return $this->markdownConverter->document([
-            'title' => (string)$page['title'],
+            'title' => $this->pageTitle($page),
             'description' => $this->description($page),
             'language' => $language->getLocale()->getLanguageCode(),
             'lastmod' => $lastChanged > 0 ? date('Y-m-d', $lastChanged) : null,
@@ -208,7 +208,7 @@ final class LlmsTxtBuilder
         $lines = ['## ' . $title, ''];
         foreach ($entries as $entry) {
             $description = $this->description($entry['page']);
-            $lines[] = '- [' . $this->inline((string)$entry['page']['title']) . ']('
+            $lines[] = '- [' . $this->pageTitle($entry['page']) . ']('
                 . MarkdownUrl::fromPageUri($this->pageUri($site, $language, $entry['uid'])) . ')'
                 . ($description !== '' ? ': ' . $description : '');
         }
@@ -252,6 +252,12 @@ final class LlmsTxtBuilder
     {
         return $this->languageServiceFactory->createFromSiteLanguage($language)
             ->sL('LLL:EXT:si_llms_txt/Resources/Private/Language/locallang.xlf:llmstxt.' . $key);
+    }
+
+    /** SEO title (EXT:seo field seo_title) if set, else the page title. */
+    private function pageTitle(array $page): string
+    {
+        return $this->inline((string)(trim((string)($page['seo_title'] ?? '')) ?: ($page['title'] ?? '')));
     }
 
     private function description(array $page): string

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Page titles in llms.txt, llms-full.txt and the `.md` frontmatter use the SEO title (`seo_title`, EXT:seo) if set, else the page title.
+
 ## 0.9.0 (2026-10-16)
 
 Release line for TYPO3 12.4 and 13.4 (branch `typo3-12-13`); TYPO3 14.3 stays on 1.x (branch `main`).
