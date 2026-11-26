@@ -86,7 +86,7 @@ final class LlmsTxtBuilder
         $pageUri = $this->pageUri($site, $language, (int)($page['l10n_parent'] ?: $page['uid']));
         $lastChanged = max((int)($page['SYS_LASTCHANGED'] ?? 0), (int)($page['tstamp'] ?? 0));
         return [
-            'title' => (string)$page['title'],
+            'title' => $this->pageTitle($page),
             'description' => $this->description($page),
             'language' => $language->getLocale()->getLanguageCode(),
             'lastmod' => $lastChanged > 0 ? date('Y-m-d', $lastChanged) : null,
@@ -253,7 +253,7 @@ final class LlmsTxtBuilder
         $items = [];
         foreach ($entries as $entry) {
             $items[] = new Item(
-                $this->inline((string)$entry['page']['title']),
+                $this->pageTitle($entry['page']),
                 (string)MarkdownUrl::fromPageUri($this->pageUri($site, $language, $entry['uid'])),
                 $this->description($entry['page']),
                 null,
@@ -297,6 +297,12 @@ final class LlmsTxtBuilder
     private function isGerman(SiteLanguage $language): bool
     {
         return $language->getLocale()->getLanguageCode() === 'de';
+    }
+
+    /** SEO title (EXT:seo field seo_title) if set, else the page title. */
+    private function pageTitle(array $page): string
+    {
+        return $this->inline((string)(trim((string)($page['seo_title'] ?? '')) ?: ($page['title'] ?? '')));
     }
 
     private function description(array $page): string

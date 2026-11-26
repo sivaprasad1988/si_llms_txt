@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Page titles in llms.txt, llms-full.txt and the `.md` frontmatter use the SEO title (`seo_title`, EXT:seo) if set, else the page title.
+
 ## 1.1.0 (2026-10-26)
 
 - PSR-14 event `ModifyLlmsTxtEvent`: listeners add, change, reorder or remove sections and items of
